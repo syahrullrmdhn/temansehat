@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ts-primary: #083C25;
+  --color-ts-primary-hover: #042416;
+  --color-ts-primary-light: #F4F4F5;
+  --color-ts-lime: #52D641;
+  --color-ts-lime-hover: #43b934;
+  --color-ts-dark: #0A0F0C;
+  --color-ts-white: #FFFFFF;
+  --color-ts-peach: #F5F0EB;
+  --color-ts-success: #16803C;
+  --color-ts-success-light: #e6f7ed;
+  --color-ts-warning: #B77900;
+  --color-ts-warning-light: #fff8e6;
+  --color-ts-error: #C62828;
+  --color-ts-error-light: #fde8e8;
+  
+  --font-sans: 'Inter', 'system-ui', '-apple-system', sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', 'Inter', sans-serif;
+  
+  --shadow-glow-primary: 0 0 15px rgba(8, 60, 37, 0.06);
+  --shadow-glow-lime: 0 0 15px rgba(82, 214, 65, 0.12);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-ts-peach text-ts-dark;
+  }
+  
+  /* Focus visible outline matching PRD accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ts-primary ring-offset-2 ring-offset-ts-peach;
+  }
+}
+
+@layer utilities {
+  /* Intent UI style — warm card with clear separation from peach bg */
+  .intent-card-light {
+    background: #FFFFFF;
+    border: 1px solid rgba(8, 60, 37, 0.10);
+    box-shadow: 0 2px 12px rgba(8, 60, 37, 0.04);
+  }
+
+  .intent-card-light-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  .intent-card-light-hover:hover {
+    border-color: rgba(8, 60, 37, 0.20);
+    box-shadow: 0 8px 28px rgba(8, 60, 37, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .intent-glow-border {
+    position: relative;
+  }
+  .intent-glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to right, #083C25, #52D641);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.15;
+    transition: opacity 0.3s;
+  }
+  .intent-glow-border:hover::after {
+    opacity: 0.6;
+  }
+}
+
+/* Skip link for a11y */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #083C25;
+  color: white;
+  padding: 8px;
+  z-index: 100;
+  transition: top 0.2s;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Custom linear gradient animations */
+@keyframes textShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-text-gradient {
+  background-size: 200% auto;
+  animation: textShine 4s linear infinite;
+}
+
+/* Custom scrollbars matching organic peach theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F0EB;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CDBE;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B0A2;
+}

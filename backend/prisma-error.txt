@@ -1,0 +1,70 @@
+﻿node.exe : prisma:engines binaries to download libquery-engine, schema-engine +314ms
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (prisma:engines ...a-engine +314ms:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+prisma:loadEnv project root found at D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\package.json +453ms
+prisma:getSchema prismaConfig {
+  "data": {
+    "seed": "ts-node prisma/seed.ts"
+  },
+  "packagePath": "D:\\5. Personal\\Kuliah\\Interaksi Manusia Komputer\\UAS - 
+Temansehat\\temansehat\\backend\\package.json"
+} +2ms
+prisma:tryLoadEnv Environment variables not found at null +0ms
+prisma:tryLoadEnv Environment variables not found at undefined +1ms
+prisma:tryLoadEnv No Environment variables loaded +0ms
+prisma:getSchema prismaConfig {
+  "data": {
+    "seed": "ts-node prisma/seed.ts"
+  },
+  "packagePath": "D:\\5. Personal\\Kuliah\\Interaksi Manusia Komputer\\UAS - 
+Temansehat\\temansehat\\backend\\package.json"
+} +1ms
+prisma:getSchema Checking existence of D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\schema.prisma +0ms
+prisma:getSchema Reading schema from single file D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\schema.prisma +1ms
+prisma:getSchema Checking existence of D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\prisma\schema.prisma +0ms
+prisma:getSchema Reading schema from single file D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\prisma\schema.prisma +0ms
+prisma:getSchema Reading schema from multiple files D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\prisma\schema +2ms
+Prisma schema loaded from prisma\schema.prisma
+prisma:validate Using validate Wasm +28ms
+prisma:validate error of type "wasm-error" in validateWasm:
+ {
+  "reason": "(validate wasm)",
+  "error": {}
+} +4ms
+
+Error: ValidateError: Prisma schema validation - (validate wasm)
+Error code: P1012
+[1;91merror[0m: [1mError parsing attribute "@relation": A one-to-one relation must use unique fields on the 
+defining side. Either add an `@unique` attribute to the field `userId`, or change the relation to one-to-many.[0m
+  [1;94m-->[0m  [4mprisma\schema.prisma:28[0m
+[1;94m   | [0m
+[1;94m27 | [0m  notes       String?
+[1;94m28 | [0m  [1;91muser        User?    @relation("elderlyUser", fields: [userId], references: [id])[0m
+[1;94m29 | [0m  caregiverLinks CaregiverElderly[] @relation("elderly")
+[1;94m   | [0m
+
+Validation Error Count: 1
+[Context: validate]
+
+Prisma CLI Version : 5.22.0
+    at D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\node_modules\prisma\build\index.js:292:726
+    at e.with (D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\node_modules\prisma\build\index.js:239:12359)
+    at hf (D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\node_modules\prisma\build\index.js:292:465)
+    at hg.parse (D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\node_modules\prisma\build\index.js:1980:912)
+    at async aAt (D:\5. Personal\Kuliah\Interaksi Manusia Komputer\UAS - 
+Temansehat\temansehat\backend\node_modules\prisma\build\index.js:2002:1678)
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76

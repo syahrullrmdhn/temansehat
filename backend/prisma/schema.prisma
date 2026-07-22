@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./temansehat.sqlite"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         String
+  createdAt    DateTime @default(now()) @map("created_at")
+  elderlyProfile ElderlyProfile? @relation("elderlyUser")
+  caregiverLinks CaregiverElderly[] @relation("caregiver")
+  pushSubscriptions PushSubscription[]
+}
+
+model ElderlyProfile {
+  id          String   @id @default(uuid())
+  userId      String?  @unique @map("user_id")
+  displayName String   @map("display_name")
+  birthDate   String?  @map("birth_date")
+  notes       String?
+  user        User?    @relation("elderlyUser", fields: [userId], references: [id])
+  caregiverLinks CaregiverElderly[] @relation("elderly")
+  medications  Medication[]
+  medicalRecords MedicalRecord[]
+  appointments Appointment[]
+}
+
+model CaregiverElderly {
+  caregiverUserId   String @map("caregiver_user_id")
+  elderlyProfileId  String @map("elderly_profile_id")
+  caregiver         User   @relation("caregiver", fields: [caregiverUserId], references: [id])
+  elderly           ElderlyProfile @relation("elderly", fields: [elderlyProfileId], references: [id])
+  @@id([caregiverUserId, elderlyProfileId])
+}
+
+model Medication {
+  id              String   @id @default(uuid())
+  elderlyProfileId String  @map("elderly_profile_id")
+  name            String
+  dosage          String
+  frequency       String
+  startDate       String?  @map("start_date")
+  endDate         String?  @map("end_date")
+  notes           String?
+  imageUrl        String?  @map("image_url")
+  createdAt       DateTime @default(now()) @map("created_at")
+  elderlyProfile  ElderlyProfile @relation(fields: [elderlyProfileId], references: [id])
+  scheduleTimes   ScheduleTime[]
+  adherenceRecords AdherenceRecord[]
+  medicalRecords  MedicalRecord[]
+}
+
+model ScheduleTime {
+  id           String @id @default(uuid())
+  medicationId String @map("medication_id")
+  timeOfDay    String @map("time_of_day")
+  medication   Medication @relation(fields: [medicationId], references: [id])
+}
+
+model AdherenceRecord {
+  id           String   @id @default(uuid())
+  medicationId String   @map("medication_id")
+  scheduledAt  DateTime @map("scheduled_at")
+  takenAt      DateTime? @map("taken_at")
+  status       String
+  reason       String?
+  medication   Medication @relation(fields: [medicationId], references: [id])
+}
+
+model MedicalRecord {
+  id               String   @id @default(uuid())
+  medicationId     String   @map("medication_id")
+  elderlyProfileId String   @map("elderly_profile_id")
+  recordedAt       DateTime @default(now()) @map("recorded_at")
+  symptoms         String
+  severity         String
+  notes            String?
+  medication       Medication     @relation(fields: [medicationId], references: [id])
+  elderlyProfile   ElderlyProfile @relation(fields: [elderlyProfileId], references: [id])
+}
+
+model Appointment {
+  id              String   @id @default(uuid())
+  elderlyProfileId String  @map("elderly_profile_id")
+  doctorName      String   @map("doctor_name")
+  location        String
+  scheduledAt     DateTime @map("scheduled_at")
+  notes           String?
+  reminderSent    Boolean  @default(false) @map("reminder_sent")
+  createdAt       DateTime @default(now()) @map("created_at")
+  elderlyProfile  ElderlyProfile @relation(fields: [elderlyProfileId], references: [id])
+}
+
+model PushSubscription {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  endpoint  String
+  keys      String
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id])
+}

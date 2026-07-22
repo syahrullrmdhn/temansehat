@@ -1,0 +1,142 @@
+@import 'variables';
+
+.elderly-mode {
+  font-size: $elderly-font-size-base;
+  line-height: 1.6;
+
+  h1, .h1 { font-size: 2rem; font-weight: 800; }
+  h2, .h2 { font-size: 1.75rem; font-weight: 700; }
+  h3, .h3 { font-size: 1.5rem; font-weight: 700; }
+  h4, .h4 { font-size: 1.25rem; font-weight: 700; }
+  h5, .h5 { font-size: 1.125rem; font-weight: 700; }
+
+  .btn {
+    min-height: $elderly-touch-target;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+  }
+
+  .btn-cta {
+    min-height: $elderly-cta-height;
+    font-size: 1.125rem;
+    font-weight: 700;
+    padding: 0.75rem 2rem;
+    border-radius: $border-radius-lg;
+  }
+
+  .form-control, .form-select {
+    min-height: $elderly-touch-target;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .form-label {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .card {
+    border-radius: $border-radius-xl;
+    border-width: 2px;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background: $ts-white;
+    border-top: 2px solid $ts-gray-200;
+    padding: 0.5rem 0 env(safe-area-inset-bottom, 0);
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+    }
+
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.75rem 0.5rem;
+      min-height: $elderly-cta-height;
+      color: $ts-gray-600;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color $transition-base;
+
+      &.active,
+      &[aria-current="page"] {
+        color: $ts-primary;
+      }
+
+      .nav-icon {
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  .elderly-topbar {
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+  }
+
+  .status-badge-lg {
+    font-size: 1rem;
+    padding: 0.5rem 1.25rem;
+    font-weight: 700;
+  }
+
+  .time-display {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: $ts-primary;
+  }
+
+  .greeting {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $ts-dark;
+  }
+
+  .medication-card-lg {
+    border: 3px solid $ts-gray-200;
+    border-radius: $border-radius-xl;
+    padding: 1.5rem;
+    background: $ts-white;
+
+    &.status-taken { border-color: $ts-success; background: $ts-success-light; }
+    &.status-due { border-color: $ts-warning; background: $ts-warning-light; }
+    &.status-missed { border-color: $ts-error; background: $ts-error-light; }
+    &.status-upcoming { border-color: $ts-primary; }
+  }
+
+  .summary-card {
+    background: $ts-soft-blue;
+    border-radius: $border-radius-xl;
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elderly-mode * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

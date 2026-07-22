@@ -1,0 +1,118 @@
+// TemanSehat custom variables (must come first)
+@import 'variables';
+
+// Bootstrap 5
+@import 'bootstrap/scss/bootstrap';
+
+// TemanSehat modules
+@import 'accessibility';
+@import 'components';
+@import 'elderly-mode';
+@import 'caregiver-mode';
+
+// Base reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family-base;
+  font-size: $caregiver-font-size-base;
+  color: $ts-dark;
+  background-color: $ts-white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+a {
+  color: $ts-primary;
+  text-decoration: none;
+
+  &:hover {
+    color: $ts-primary-hover;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Bootstrap overrides
+.btn-primary {
+  --bs-btn-bg: #{$ts-primary};
+  --bs-btn-border-color: #{$ts-primary};
+  --bs-btn-hover-bg: #{$ts-primary-hover};
+  --bs-btn-hover-border-color: #{$ts-primary-hover};
+  --bs-btn-active-bg: #{$ts-primary-hover};
+  --bs-btn-active-border-color: #{$ts-primary-hover};
+}
+
+.btn-lime {
+  --bs-btn-bg: #{$ts-lime};
+  --bs-btn-border-color: #{$ts-lime};
+  --bs-btn-color: #{$ts-dark};
+  --bs-btn-hover-bg: #{$ts-lime-hover};
+  --bs-btn-hover-border-color: #{$ts-lime-hover};
+  --bs-btn-hover-color: #{$ts-dark};
+}
+
+.text-primary {
+  color: #{$ts-primary} !important;
+}
+
+.bg-primary {
+  background-color: #{$ts-primary} !important;
+}
+
+.bg-lime {
+  background-color: #{$ts-lime} !important;
+}
+
+.border-primary {
+  border-color: #{$ts-primary} !important;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $ts-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $ts-gray-400;
+  border-radius: 3px;
+
+  &:hover {
+    background: $ts-gray-500;
+  }
+}
+
+// Page wrapper
+.page-wrapper {
+  min-height: 100vh;
+}
+
+// Toast animation
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
