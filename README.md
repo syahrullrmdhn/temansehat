@@ -126,8 +126,8 @@ npm run db:setup
 npm start
 ```
 
-Backend berjalan di `[redacted]3000`
-Swagger API docs di[redacted]:3000/api/docs`
+Backend berjalan di `http://localhost:3000`
+Swagger API docs di `http://localhost:3000/api/docs`
 
 ### 3. Setup Frontend
 
@@ -139,7 +139,7 @@ npm install
 npm run dev
 ```
 
-Frontend berjalan di `[redacted]5173`
+Frontend berjalan di `http://localhost:5173`
 
 ### 4. Login dengan Akun Demo
 
@@ -192,7 +192,7 @@ npm run build
 | POST | `/api/medical-records` | Tambah catatan medis |
 | GET | `/api/notifications/missed` | Notifikasi obat terlewat |
 
-Dokumentasi lengkap tersedia di Swagger:[redacted]:3000/api/docs`
+Dokumentasi lengkap tersedia di Swagger: `http://localhost:3000/api/docs`
 
 ---
 
