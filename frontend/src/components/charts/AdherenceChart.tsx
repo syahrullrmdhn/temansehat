@@ -57,30 +57,29 @@ export default function AdherenceChart({ dailyData, period = 'Minggu Ini' }: Adh
 
   return (
     <div role="img" aria-label={`Grafik kepatuhan ${period}`}>
-      <div className="d-flex justify-content-between align-items-center mb-3">
-        <h5 className="mb-0">Kepatuhan Obat</h5>
-        <span className="text-muted small">{period}</span>
+      <div className="flex justify-between items-center mb-3">
+        <h5 className="font-display font-bold text-slate-900 text-base mb-0">Kepatuhan Obat</h5>
+        <span className="text-slate-400 text-xs font-semibold">{period}</span>
       </div>
       <Chart options={chartOptions} series={series} type="bar" height={300} />
 
-      {/* Accessible data table fallback */}
-      <table className="table table-sm table-bordered mt-3 sr-only">
-        <caption>Data kepatuhan obat {period}</caption>
-        <thead>
+      <table className="w-full text-xs border border-slate-200 mt-3 sr-only">
+        <caption className="text-slate-500 font-semibold py-2">Data kepatuhan obat {period}</caption>
+        <thead className="bg-slate-50 text-slate-500 font-bold uppercase">
           <tr>
-            <th>Tanggal</th>
-            <th>Diminum</th>
-            <th>Terlewat</th>
-            <th>Dilewati</th>
+            <th className="px-3 py-2 text-left">Tanggal</th>
+            <th className="px-3 py-2 text-left">Diminum</th>
+            <th className="px-3 py-2 text-left">Terlewat</th>
+            <th className="px-3 py-2 text-left">Dilewati</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-slate-100">
           {dailyData.map((d) => (
             <tr key={d.date}>
-              <td>{d.date}</td>
-              <td>{d.taken}</td>
-              <td>{d.missed}</td>
-              <td>{d.skipped}</td>
+              <td className="px-3 py-2 text-slate-700 font-medium">{d.date}</td>
+              <td className="px-3 py-2 text-green-700 font-bold">{d.taken}</td>
+              <td className="px-3 py-2 text-red-700 font-bold">{d.missed}</td>
+              <td className="px-3 py-2 text-slate-500 font-bold">{d.skipped}</td>
             </tr>
           ))}
         </tbody>

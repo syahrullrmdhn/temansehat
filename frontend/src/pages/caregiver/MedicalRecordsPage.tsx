@@ -169,7 +169,7 @@ export default function MedicalRecordsPage() {
         </div>
 
         <button
-          className="inline-flex items-center justify-center gap-2 bg-ts-primary hover:bg-blue-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all duration-300 hover:scale-[1.01] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 bg-ts-primary hover:bg-ts-primary-hover text-white font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all duration-300 hover:scale-[1.01] cursor-pointer"
           onClick={openAdd}
         >
           <IconPlus size={18} />
@@ -197,7 +197,7 @@ export default function MedicalRecordsPage() {
             Catat gejala atau reaksi setelah lansia meminum obat untuk dipantau perkembangannya.
           </p>
           <button
-            className="inline-flex items-center gap-2 bg-ts-primary hover:bg-blue-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all duration-300 hover:scale-[1.01] cursor-pointer"
+            className="inline-flex items-center gap-2 bg-ts-primary hover:bg-ts-primary-hover text-white font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all duration-300 hover:scale-[1.01] cursor-pointer"
             onClick={openAdd}
           >
             <IconPlus size={18} />
@@ -409,7 +409,7 @@ export default function MedicalRecordsPage() {
               </button>
               <button
                 type="button"
-                className="px-5 py-2.5 bg-ts-primary hover:bg-blue-600 text-white font-semibold rounded-xl shadow-md transition-all duration-300 cursor-pointer"
+                className="px-5 py-2.5 bg-ts-primary hover:bg-ts-primary-hover text-white font-semibold rounded-xl shadow-md transition-all duration-300 cursor-pointer"
                 onClick={handleSave}
                 disabled={saving}
               >

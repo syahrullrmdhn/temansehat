@@ -28,14 +28,12 @@
     @apply font-sans antialiased bg-ts-peach text-ts-dark;
   }
   
-  /* Focus visible outline matching PRD accessibility */
   :focus-visible {
     @apply outline-none ring-2 ring-ts-primary ring-offset-2 ring-offset-ts-peach;
   }
 }
 
 @layer utilities {
-  /* Intent UI style — warm card with clear separation from peach bg */
   .intent-card-light {
     background: #FFFFFF;
     border: 1px solid rgba(8, 60, 37, 0.10);
@@ -73,7 +71,6 @@
   }
 }
 
-/* Skip link for a11y */
 .skip-link {
   position: absolute;
   top: -40px;
@@ -89,17 +86,10 @@
   top: 0;
 }
 
-/* Custom linear gradient animations */
 @keyframes textShine {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .animate-text-gradient {
@@ -107,7 +97,70 @@
   animation: textShine 4s linear infinite;
 }
 
-/* Custom scrollbars matching organic peach theme */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s ease-out both;
+}
+
+.animate-slide-in-bottom {
+  animation: slideInFromBottom 0.35s ease-out both;
+}
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -121,4 +174,9 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #B8B0A2;
+}
+
+::selection {
+  background: rgba(8, 60, 37, 0.15);
+  color: #083C25;
 }

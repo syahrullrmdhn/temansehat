@@ -1,23 +1,24 @@
 // TemanSehat Design System Variables
 
-// Colors
-$ts-primary: #1E45FB;
-$ts-primary-hover: #1636d4;
-$ts-lime: #CDF22B;
-$ts-lime-hover: #b8dd1a;
-$ts-dark: #151515;
+// Colors — aligned with Tailwind theme in index.css
+$ts-primary: #083C25;
+$ts-primary-hover: #042416;
+$ts-lime: #52D641;
+$ts-lime-hover: #43b934;
+$ts-dark: #0A0F0C;
 $ts-white: #FFFFFF;
-$ts-soft-blue: #E9EDFF;
+$ts-peach: #F5F0EB;
+$ts-soft-blue: #F4F4F5;
 $ts-success: #16803C;
 $ts-success-light: #e6f7ed;
 $ts-warning: #B77900;
 $ts-warning-light: #fff8e6;
 $ts-error: #C62828;
 $ts-error-light: #fde8e8;
-$ts-gray-100: #f8f9fa;
+$ts-gray-100: #F5F0EB;
 $ts-gray-200: #e9ecef;
 $ts-gray-300: #dee2e6;
-$ts-gray-400: #ced4da;
+$ts-gray-400: #D5CDBE;
 $ts-gray-500: #adb5bd;
 $ts-gray-600: #6c757d;
 $ts-gray-700: #495057;
@@ -41,8 +42,8 @@ $caregiver-font-size-lg: 1rem; // 16px
 // Sidebar
 $sidebar-width: 260px;
 $sidebar-collapsed-width: 80px;
-$sidebar-bg: $ts-white;
-$sidebar-active-bg: $ts-primary;
+$sidebar-bg: #052617;
+$sidebar-active-bg: $ts-lime;
 
 // Topbar
 $topbar-height: 64px;
