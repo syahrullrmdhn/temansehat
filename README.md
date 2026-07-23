@@ -1,201 +1,218 @@
 # TemanSehat
 
-**Pengingat & Pemantau Konsumsi Obat untuk Lansia dan Keluarga**
+**Pengingat & pemantau konsumsi obat untuk lansia dan keluarga.**
 
-TemanSehat adalah Progressive Web App (PWA) yang membantu keluarga mengingat dan memantau jadwal obat serta kontrol dokter bagi lansia. Aplikasi ini memiliki dua mode: **Mode Lansia** dengan antarmuka sederhana dan tombol besar, serta **Mode Pendamping** dengan dashboard pemantauan lengkap.
+TemanSehat membantu keluarga menjaga kepatuhan minum obat lansia — dengan antarmuka sederhana untuk lansia, dan dashboard pemantauan lengkap untuk pendamping.
 
-> Proyek ini dibuat sebagai tugas akhir mata kuliah Interaksi Manusia dan Komputer (IMK).
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![NestJS](https://img.shields.io/badge/NestJS-10-E0234E?logo=nestjs&logoColor=white)](https://nestjs.com)
+[![Prisma](https://img.shields.io/badge/Prisma-SQLite-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
 ---
 
-## Fitur Utama
+## Kenapa TemanSehat?
+
+Banyak lansia lupa minum obat, sementara keluarga sulit memantau dari jarak jauh. TemanSehat menjembatani keduanya:
+
+| Untuk lansia | Untuk keluarga / caregiver |
+|--------------|----------------------------|
+| Tombol besar, teks jelas | Dashboard kepatuhan real-time |
+| Konfirmasi 1 ketuk | Grafik tren 7 hari |
+| Feedback suara | Notifikasi obat terlewat |
+| Jadwal & kontrol dokter | Kelola obat, profil, catatan medis |
+
+---
+
+## Preview
+
+### Login & Dashboard Caregiver
+
+<p align="center">
+  <img src="docs/ui-paper/Login.png" alt="Login TemanSehat" width="48%" />
+  <img src="docs/ui-paper/Dashboard Caregiver.png" alt="Dashboard Caregiver" width="48%" />
+</p>
+
+### Mode Lansia (Mobile)
+
+<p align="center">
+  <img src="docs/ui-paper/Mobile · Home Lansia@2x.png" alt="Home Lansia" width="28%" />
+  <img src="docs/ui-paper/Mobile · Jadwal Lansia@2x.png" alt="Jadwal Lansia" width="28%" />
+  <img src="docs/ui-paper/Mobile · Kontrol Lansia@2x.png" alt="Kontrol Lansia" width="28%" />
+</p>
+
+### Kelola data & modal
+
+<p align="center">
+  <img src="docs/ui-paper/Kelola Jadwal Obat.png" alt="Kelola Jadwal Obat" width="48%" />
+  <img src="docs/ui-paper/Modal · Tambah Obat.png" alt="Modal Tambah Obat" width="48%" />
+</p>
+
+Galeri lengkap (semua screen + PDF): [`docs/ui-paper/`](docs/ui-paper/) · [`Combined.pdf`](docs/ui-paper/Combined.pdf)
+
+---
+
+## Fitur
 
 ### Mode Lansia
-- Melihat jadwal obat hari ini dengan tulisan besar dan mudah dibaca
-- Konfirmasi konsumsi obat dengan satu tombol besar ("SUDAH MINUM")
-- Feedback suara setelah konfirmasi berhasil
-- Melihat jadwal kontrol dokter berikutnya
-- Ringkasan harian (sudah diminum, sisa, total)
-- Navigasi bawah yang sederhana (Beranda, Jadwal, Kontrol)
+- Jadwal obat hari ini dengan tipografi besar & kontras tinggi
+- Konfirmasi **SUDAH MINUM** / lewati dengan target sentuh besar
+- Feedback suara setelah konfirmasi
+- Ringkasan harian (sudah, sisa, total)
+- Jadwal kontrol dokter
+- Navigasi bawah: Beranda · Jadwal · Kontrol
 
-### Mode Pendamping (Caregiver)
-- Dashboard dengan statistik kepatuhan real-time
-- Grafik tren kepatuhan 7 hari terakhir
-- Kelola daftar obat (tambah, edit, hapus)
-- Kelola jadwal kontrol dokter
-- Catatan medis (gejala dan reaksi obat)
-- Multi-profil lansia (satu caregiver bisa mengelola beberapa lansia)
-- Notifikasi obat terlewat
-- Riwayat kepatuhan dengan filter tanggal dan status
+### Mode Caregiver
+- Dashboard statistik kepatuhan + sparkline & tren 7 hari
+- Kelola obat (tambah / edit / hapus + jam minum)
+- Kelola kontrol dokter
+- Catatan medis (gejala & tingkat keparahan)
+- Multi-profil lansia per caregiver
+- Notifikasi obat terlewat di topbar
+- Riwayat kepatuhan dengan filter tanggal & status
+- Ekspor-siap data kepatuhan di UI
 
-### Umum
-- Autentikasi dengan role `caregiver` dan `elderly`
-- Responsive untuk mobile, tablet, dan desktop
-- PWA — dapat diinstal dan bekerja offline terbatas
-- Aksesibilitas WCAG 2.1 (keyboard navigation, focus ring, screen reader)
-
----
-
-## Teknologi
-
-| Layer | Teknologi |
-|-------|-----------|
-| Frontend | React 18, TypeScript, Tailwind CSS 4, Vite |
-| Backend | NestJS 10, TypeScript |
-| Database | SQLite (via Prisma ORM) |
-| Auth | JWT + bcrypt |
-| Chart | ApexCharts (react-apexcharts) |
-| Icons | Tabler Icons |
-| PWA | Service Worker, Web App Manifest |
+### Platform
+- Auth JWT (role `caregiver` & `elderly`)
+- Responsive mobile / tablet / desktop
+- PWA (installable, offline terbatas)
+- Aksesibilitas: keyboard, focus ring, skip link, label ARIA
 
 ---
 
-## Struktur Proyek
-
-```
-.
-├── backend/
-│   ├── prisma/
-│   │   ├── schema.prisma      # Skema database SQLite
-│   │   ├── seed.ts            # Data demo
-│   │   └── migrations/
-│   ├── src/
-│   │   ├── auth/              # Autentikasi JWT
-│   │   ├── elderly/           # CRUD profil lansia
-│   │   ├── medication/        # CRUD obat
-│   │   ├── schedule/          # Jadwal hari ini
-│   │   ├── adherence/         # Catatan kepatuhan
-│   │   ├── appointment/       # Kontrol dokter
-│   │   ├── medical-record/    # Catatan medis
-│   │   ├── notification/      # Notifikasi terlewat
-│   │   └── prisma/            # PrismaService
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   │   ├── auth/          # Login & Register
-│   │   │   ├── caregiver/     # Dashboard, Medications, History, Appointments, Profiles, MedicalRecords
-│   │   │   └── elderly/       # Home, Schedule, Appointments
-│   │   ├── components/
-│   │   │   ├── layout/        # Sidebar, Topbar, CaregiverLayout, ElderlyLayout
-│   │   │   ├── common/        # MedicationCard, StatusBadge, ConfirmModal, LoadingSpinner, OfflineBanner
-│   │   │   └── charts/        # AdherenceChart
-│   │   ├── context/           # AuthContext, ModeContext
-│   │   ├── hooks/             # useAuth, useModeContext, useVoice
-│   │   ├── services/          # API client (Axios)
-│   │   ├── styles/            # SCSS (variables, components, accessibility, elderly/caregiver mode)
-│   │   └── router/            # React Router config
-│   └── package.json
-└── README.md
-```
-
----
-
-## Cara Menjalankan
+## Mulai dalam 5 menit
 
 ### Prasyarat
-- Node.js >= 18
+- Node.js 18+
 - npm
 
-### 1. Clone Repository
+### 1. Clone
 
 ```bash
 git clone https://github.com/syahrullrmdhn/temansehat.git
 cd temansehat
 ```
 
-### 2. Setup Backend
+### 2. Backend
 
 ```bash
 cd backend
 npm install
-
-# Generate Prisma Client
-npx prisma generate
-
-# Jalankan migrasi database SQLite
-npx prisma migrate dev --name init
-
-# Seed data demo (2 akun + obat + riwayat 7 hari)
-npm run prisma:seed
-
-# Atau jalankan semua sekaligus:
-npm run db:setup
-
-# Jalankan backend (port 3000)
-npm start
+npm run db:setup    # generate + migrate + seed
+npm start           # http://localhost:3000
 ```
 
-Backend berjalan di `http://localhost:3000`
-Swagger API docs di `http://localhost:3000/api/docs`
+API docs (Swagger): http://localhost:3000/api/docs
 
-### 3. Setup Frontend
+### 3. Frontend
 
 ```bash
 cd frontend
 npm install
-
-# Jalankan development server (port 5173)
-npm run dev
+npm run dev         # http://localhost:5173
 ```
 
-Frontend berjalan di `http://localhost:5173`
+### 4. Login demo
 
-### 4. Login dengan Akun Demo
+| Peran | Email | Password |
+|-------|-------|----------|
+| Caregiver | `caregiver@temansehat.com` | `password123` |
+| Lansia | `lansia@temansehat.com` | `password123` |
 
-| Role | Email | Password |
-|------|-------|----------|
-| Caregiver | caregiver@temansehat.com | password123 |
-| Lansia | lansia@temansehat.com | password123 |
-
-Tombol "Pak Budi (Caregiver)" dan "Bu Siti (Lansia)" di halaman login juga dapat digunakan untuk mengisi otomatis.
+Di halaman login, gunakan tombol **Pak Budi (Caregiver)** atau **Bu Siti (Lansia)** untuk isi otomatis.
 
 ---
 
-## Build untuk Produksi
+## Stack
+
+| Layer | Pilihan |
+|-------|---------|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS 4 |
+| Backend | NestJS 10, TypeScript |
+| Database | SQLite + Prisma |
+| Auth | JWT, bcrypt, cookie |
+| Chart | ApexCharts |
+| Icons | Tabler Icons |
+| PWA | Service Worker + Web App Manifest |
+
+---
+
+## Struktur
+
+```
+temansehat/
+├── backend/                 # NestJS API
+│   ├── prisma/              # schema, seed, migrations
+│   └── src/
+│       ├── auth/
+│       ├── elderly/
+│       ├── medication/
+│       ├── schedule/
+│       ├── adherence/
+│       ├── appointment/
+│       ├── medical-record/
+│       └── notification/
+├── frontend/                # React SPA
+│   └── src/
+│       ├── pages/           # auth, caregiver, elderly
+│       ├── components/      # layout, common, charts
+│       ├── context/
+│       ├── hooks/
+│       └── services/
+└── docs/
+    └── ui-paper/            # UI mockups (PNG + PDF)
+```
+
+---
+
+## Build produksi
 
 ```bash
-# Backend
-cd backend
-npm run build
-npm run start:prod
+# API
+cd backend && npm run build && npm run start:prod
 
-# Frontend
-cd frontend
-npm run build
-# Output di frontend/dist/
+# Web
+cd frontend && npm run build
+# output: frontend/dist/
 ```
 
 ---
 
-## API Endpoints
+## API singkat
 
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| POST | `/api/auth/register` | Registrasi akun |
+| Method | Endpoint | Fungsi |
+|--------|----------|--------|
 | POST | `/api/auth/login` | Login |
-| POST | `/api/auth/logout` | Logout |
-| GET | `/api/auth/me` | Profil pengguna saat ini |
-| GET | `/api/elderly/profiles` | Daftar profil lansia |
-| POST | `/api/elderly/profiles/create-account` | Buat akun lansia |
-| GET | `/api/medications?elderlyProfileId=` | Daftar obat |
-| POST | `/api/medications` | Tambah obat |
-| PUT | `/api/medications/:id` | Edit obat |
-| DELETE | `/api/medications/:id` | Hapus obat |
-| GET | `/api/schedule/today?elderlyProfileId=` | Jadwal obat hari ini |
-| POST | `/api/adherence` | Catat konfirmasi obat |
-| GET | `/api/adherence?elderlyProfileId=` | Riwayat kepatuhan |
+| POST | `/api/auth/register` | Registrasi |
+| GET | `/api/auth/me` | User aktif |
+| GET/POST | `/api/elderly/profiles` | Profil lansia |
+| GET/POST | `/api/medications` | Obat |
+| GET | `/api/schedule/today` | Jadwal hari ini |
+| POST/GET | `/api/adherence` | Konfirmasi & riwayat |
 | GET | `/api/adherence/stats` | Statistik kepatuhan |
-| GET | `/api/appointments?elderlyProfileId=` | Daftar kontrol dokter |
-| POST | `/api/appointments` | Tambah kontrol dokter |
-| GET | `/api/medical-records?elderlyProfileId=` | Catatan medis |
-| POST | `/api/medical-records` | Tambah catatan medis |
-| GET | `/api/notifications/missed` | Notifikasi obat terlewat |
+| GET/POST | `/api/appointments` | Kontrol dokter |
+| GET/POST | `/api/medical-records` | Catatan medis |
+| GET | `/api/notifications/missed` | Obat terlewat |
 
-Dokumentasi lengkap tersedia di Swagger: `http://localhost:3000/api/docs`
+Dokumentasi interaktif: **Swagger** di `/api/docs`.
+
+---
+
+## Desain UI
+
+Mockup interaktif di [Paper](https://app.paper.design/file/01KY7MWJ6908JGT161VCZB1QHK) · export siap laporan di [`docs/ui-paper/`](docs/ui-paper/).
+
+Palet utama: hijau dalam `#083C25`, aksen lime `#52D641`, permukaan peach `#F5F0EB`.
+
+---
+
+## Kontribusi
+
+Issue & pull request dipersilakan. Untuk perubahan besar, buka issue dulu agar ruang lingkupnya jelas.
 
 ---
 
 ## Lisensi
 
-Proyek akademik — dibuat untuk keperluan tugas akhir mata kuliah.
+Proyek open untuk keperluan edukasi dan portofolio.  
+Dibangun sebagai studi kasus produk kesehatan keluarga (IMK).
